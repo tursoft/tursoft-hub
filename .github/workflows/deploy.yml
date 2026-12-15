@@ -11,6 +11,7 @@ on:
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -77,12 +78,30 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # The artifact name carries the run attempt: a re-run keeps the artifacts of
+      # earlier attempts, and deploy-pages fails when two share one name.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload dist repository
+          name: github-pages-${{ github.run_attempt }}
           path: './dist'
+
+      # The artifacts API can lag behind the upload; deploy-pages then reports
+      # "Found 0 artifact(s)". Wait until the artifact is listed.
+      - name: Wait for artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=$ARTIFACT" --jq '.total_count')
+            if [ "$n" -ge 1 ]; then echo "Artifact $ARTIFACT listed"; exit 0; fi
+            echo "Artifact not listed yet ($i/24), waiting..."; sleep 5
+          done
+          echo "Artifact $ARTIFACT was never listed"; exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
