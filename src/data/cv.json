@@ -1,6 +1,8 @@
 {
   "general": {
-    "downloadUrl": "/assets/files/downloads/CV_MuhammetTursak_Detailed-v60.pdf",
-    "compactDownloadUrl": "/assets/files/downloads/CV_MuhammetTursak_v56-compact.20260403.pdf"
+    "downloadUrl": "/assets/files/downloads/CV_MuhammetTursak_Detailed-v63-ATS.pdf",
+    "downloadFileName": "Cv-MuhammetTursak-Detailed.pdf",
+    "compactDownloadUrl": "/assets/files/downloads/CV_MuhammetTursak_Compact-v63-ATS.pdf",
+    "compactDownloadFileName": "Cv-MuhammetTursak-Compact.pdf"
   }
 }

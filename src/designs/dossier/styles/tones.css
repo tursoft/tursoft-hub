@@ -1,0 +1,99 @@
+@layer base {
+  /* ---------- Section tones ----------
+     The homepage alternates three printings so the long page does not read as one sheet:
+       paper   the default: warm paper, black ink, printer's red (the :root tokens)
+       tint    the same paper, printed with the second ink: orange in red's place,
+               warmer surfaces and rules
+       orange  the reverse: a deep orange band with white type and pale gold accents
+     Every component reads the same tokens, so a tone only redefines them for its band.
+     Set per section in src/designs/dossier/lib/sections.ts; pages/Index.tsx paints the band. */
+
+  [data-tone="tint"] {
+    /* The paper stays (--background); only the ink and the surfaces warm up */
+    --card: 36 75% 97%;
+    --card-hover: 32 60% 89%;
+    --popover: 36 75% 97%;
+
+    /* Burnt orange: the second ink, dark enough to read as text on the paper */
+    --primary: 21 85% 36%; /* #aa4414 */
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 20 85% 30%;
+    --primary-glow: 21 85% 36%;
+    --primary-variant: 20 85% 30%;
+
+    --secondary: 32 60% 89%;
+    --secondary-hover: 30 55% 84%;
+    --muted: 32 60% 89%;
+
+    --border: 32 35% 83%;
+    --input: 30 25% 72%;
+  }
+
+  [data-tone="orange"] {
+    color-scheme: dark;
+
+    --background: 21 85% 35%; /* deep orange band #a54213 */
+    --foreground: 0 0% 100%; /* white type */
+
+    --card: 21 72% 40%;
+    --card-foreground: 0 0% 100%;
+    --card-hover: 21 80% 31%;
+    --popover: 21 72% 40%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Red does not carry on orange, so the band prints its accents in a pale gold */
+    --primary: 42 100% 80%; /* #ffe099 */
+    --primary-foreground: 21 85% 24%;
+    --primary-dark: 42 100% 87%;
+    --primary-glow: 42 100% 80%;
+    --primary-variant: 42 100% 87%;
+
+    --secondary: 21 80% 31%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 21 80% 27%;
+    --muted: 21 80% 31%;
+    --muted-foreground: 32 75% 90%;
+    --faint: 30 65% 85%;
+    --accent: 32 75% 90%;
+    --accent-foreground: 21 85% 35%;
+    --primary-light: 32 75% 90%;
+    --accent-glow: 32 75% 90%;
+    --navy-deep: 21 85% 24%;
+
+    --success: 140 60% 80%;
+    --warning: 42 100% 80%;
+    --destructive: 42 100% 80%;
+    --destructive-foreground: 21 85% 24%;
+
+    --border: 24 58% 50%;
+    --input: 28 70% 70%;
+    --ring: 0 0% 100%;
+
+    --shadow-card: 0 1px 2px hsl(21 90% 12% / 0.3);
+    --shadow-card-hover: 0 1px 2px hsl(21 90% 12% / 0.3), 0 12px 28px -18px hsl(21 90% 12% / 0.6);
+    --shadow-elegant: 0 1px 2px hsl(21 90% 12% / 0.3), 0 8px 24px -16px hsl(21 90% 12% / 0.5);
+  }
+
+  /* Logo plates stay paper on the orange band: logos are drawn for a light ground and
+     multiplied into it. White logos keep their black plate (bg-foreground = ink). */
+  [data-tone="orange"] :is(.logo-plate, .work-plate, .career-plate) {
+    --card: 40 60% 98%;
+    --foreground: 33 17% 10%;
+    --secondary: 38 33% 91%;
+    --faint: 34 10% 39%;
+    --border: 40 13% 86%;
+    --input: 40 8% 78%;
+  }
+}
+
+@layer components {
+  .section-tone {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  /* Photographs are multiplied into the paper; on the orange band they print as they are */
+  [data-tone="orange"] .print-photo {
+    mix-blend-mode: normal;
+  }
+}
