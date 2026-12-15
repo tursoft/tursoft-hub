@@ -159,3 +159,13 @@ mcp
 azure-document-intelligence
 azure-computer-vision
 azure-servicebus
+vite
+nginx
+jira
+linear
+youtrack
+bitbucket
+SVN
+novnc
+xvfb
+ddd
