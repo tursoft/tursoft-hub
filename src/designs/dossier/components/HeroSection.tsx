@@ -10,7 +10,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { PERSON } from "@/lib/site";
 import { sectionLabel, sectionNumber } from "@design/lib/sections";
 import { scrollToSection } from "@/lib/section-settle";
-import cvData from "@/data/cv.json";
+import { downloadCompactCv, downloadDetailedCv } from "@/lib/cv-download";
 import portrait from "@/assets/people/muhammet.tursak.jpg";
 
 const contacts = [
@@ -53,11 +53,11 @@ const CvMenu = ({ children }: { children: ReactNode }) => (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
     <DropdownMenuContent align="start">
-      <DropdownMenuItem onClick={() => window.open(cvData.general.compactDownloadUrl, "_blank")} className="cursor-pointer">
+      <DropdownMenuItem onClick={() => downloadCompactCv()} className="cursor-pointer">
         <FileDown className="mr-2 h-4 w-4" />
         Compact version
       </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => window.open(cvData.general.downloadUrl, "_blank")} className="cursor-pointer">
+      <DropdownMenuItem onClick={() => downloadDetailedCv()} className="cursor-pointer">
         <FileText className="mr-2 h-4 w-4" />
         Detailed version
       </DropdownMenuItem>

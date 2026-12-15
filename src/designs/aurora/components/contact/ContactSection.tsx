@@ -2,7 +2,7 @@ import { Button } from "@design/components/ui/button";
 import { Card, CardContent } from "@design/components/ui/card";
 import { Badge } from "@design/components/ui/badge";
 import { Mail, Phone, Globe, MapPin, Github, Linkedin, Twitter, FileText, FileDown } from "lucide-react";
-import cvData from "@/data/cv.json";
+import { downloadCompactCv, downloadDetailedCv } from "@/lib/cv-download";
 
 const ContactSection = () => {
   const contactInfo = [
@@ -161,7 +161,7 @@ const ContactSection = () => {
                       <Button
                         variant="outline"
                         className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                        onClick={() => window.open(cvData.general.compactDownloadUrl, '_blank')}
+                        onClick={() => downloadCompactCv()}
                       >
                         <FileDown className="mr-2 h-4 w-4" />
                         CV - Compact
@@ -169,7 +169,7 @@ const ContactSection = () => {
                       <Button
                         variant="outline"
                         className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                        onClick={() => window.open(cvData.general.downloadUrl, '_blank')}
+                        onClick={() => downloadDetailedCv()}
                       >
                         <FileText className="mr-2 h-4 w-4" />
                         CV - Detailed

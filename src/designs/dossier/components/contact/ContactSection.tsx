@@ -130,13 +130,13 @@ const ContactSection = () => (
             </Button>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:flex">
               <Button asChild variant="outline">
-                <a href={cvData.general.compactDownloadUrl} target="_blank" rel="noopener noreferrer">
+                <a href={cvData.general.compactDownloadUrl} download={cvData.general.compactDownloadFileName}>
                   <FileDown className="text-faint" strokeWidth={1.5} aria-hidden="true" />
                   Compact CV
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <a href={cvData.general.downloadUrl} target="_blank" rel="noopener noreferrer">
+                <a href={cvData.general.downloadUrl} download={cvData.general.downloadFileName}>
                   <FileText className="text-faint" strokeWidth={1.5} aria-hidden="true" />
                   Detailed CV
                 </a>

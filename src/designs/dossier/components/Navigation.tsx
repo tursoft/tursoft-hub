@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@design/components/ui/dropdown-menu";
-import cvData from "@/data/cv.json";
+import { downloadCompactCv, downloadDetailedCv } from "@/lib/cv-download";
 import { scrollToSection as jumpToSection } from "@/lib/section-settle";
 import { NAV_ITEMS, sectionNumber } from "@design/lib/sections";
 import { PERSON } from "@/lib/site";
@@ -64,8 +64,8 @@ const Navigation = () => {
     window.history.replaceState(null, "", `#${sectionId}`);
   };
 
-  const openCv = (url: string) => {
-    window.open(url, "_blank");
+  const openCv = (download: () => void) => {
+    download();
     setIsMobileMenuOpen(false);
   };
 
@@ -104,11 +104,11 @@ const Navigation = () => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => openCv(cvData.general.compactDownloadUrl)} className="cursor-pointer">
+              <DropdownMenuItem onClick={() => openCv(downloadCompactCv)} className="cursor-pointer">
                 <FileDown className="mr-2 h-4 w-4" />
                 Compact version
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => openCv(cvData.general.downloadUrl)} className="cursor-pointer">
+              <DropdownMenuItem onClick={() => openCv(downloadDetailedCv)} className="cursor-pointer">
                 <FileText className="mr-2 h-4 w-4" />
                 Detailed version
               </DropdownMenuItem>
@@ -159,11 +159,11 @@ const Navigation = () => {
             ))}
           </ul>
           <div className="mt-4 flex gap-3">
-            <Button variant="outline" className="flex-1" onClick={() => openCv(cvData.general.compactDownloadUrl)}>
+            <Button variant="outline" className="flex-1" onClick={() => openCv(downloadCompactCv)}>
               <FileDown />
               CV, compact
             </Button>
-            <Button variant="outline" className="flex-1" onClick={() => openCv(cvData.general.downloadUrl)}>
+            <Button variant="outline" className="flex-1" onClick={() => openCv(downloadDetailedCv)}>
               <FileText />
               CV, detailed
             </Button>

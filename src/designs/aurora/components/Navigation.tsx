@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@design/components/ui/dropdown-menu";
-import cvData from "@/data/cv.json";
+import { downloadCompactCv, downloadDetailedCv } from "@/lib/cv-download";
 import { scrollToSection as jumpToSection } from "@/lib/section-settle";
 
 const navItems = [
@@ -141,11 +141,11 @@ const Navigation = () => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="glass">
-              <DropdownMenuItem onClick={() => window.open(cvData.general.compactDownloadUrl, "_blank")} className="cursor-pointer">
+              <DropdownMenuItem onClick={() => downloadCompactCv()} className="cursor-pointer">
                 <FileDown className="mr-2 h-4 w-4" />
                 Compact Version
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => window.open(cvData.general.downloadUrl, "_blank")} className="cursor-pointer">
+              <DropdownMenuItem onClick={() => downloadDetailedCv()} className="cursor-pointer">
                 <FileText className="mr-2 h-4 w-4" />
                 Detailed Version
               </DropdownMenuItem>
@@ -199,7 +199,7 @@ const Navigation = () => {
               <Button
                 className="justify-start btn-shine bg-gradient-to-r from-[hsl(var(--primary-variant))] via-[hsl(var(--primary))] to-[hsl(var(--accent))] text-primary-foreground border-0"
                 onClick={() => {
-                  window.open(cvData.general.compactDownloadUrl, "_blank");
+                  downloadCompactCv();
                   setIsMobileMenuOpen(false);
                 }}
               >
@@ -210,7 +210,7 @@ const Navigation = () => {
                 variant="outline"
                 className="justify-start border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground"
                 onClick={() => {
-                  window.open(cvData.general.downloadUrl, "_blank");
+                  downloadDetailedCv();
                   setIsMobileMenuOpen(false);
                 }}
               >

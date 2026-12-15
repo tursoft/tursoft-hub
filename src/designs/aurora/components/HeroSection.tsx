@@ -14,7 +14,7 @@ import { scrollToSection } from "@/lib/section-settle";
 
 // Decorative background (30% opacity), served unhashed from /assets.
 const heroImage = "/assets/hero-bg.webp";
-import cvData from "@/data/cv.json";
+import { downloadCompactCv, downloadDetailedCv } from "@/lib/cv-download";
 
 const HeroSection = () => {
   // The hero's ambient animations (aurora, gradient name, typewriter) are about half of the
@@ -139,11 +139,11 @@ const HeroSection = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="glass">
-                <DropdownMenuItem onClick={() => window.open(cvData.general.compactDownloadUrl, "_blank")} className="cursor-pointer">
+                <DropdownMenuItem onClick={() => downloadCompactCv()} className="cursor-pointer">
                   <FileDown className="mr-2 h-4 w-4" />
                   Compact Version
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => window.open(cvData.general.downloadUrl, "_blank")} className="cursor-pointer">
+                <DropdownMenuItem onClick={() => downloadDetailedCv()} className="cursor-pointer">
                   <FileText className="mr-2 h-4 w-4" />
                   Detailed Version
                 </DropdownMenuItem>
