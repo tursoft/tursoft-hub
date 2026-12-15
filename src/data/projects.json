@@ -4,52 +4,46 @@
     "summary": "Throughout 25 years of my professional career, I have completed managed various projects with more than million dolars.",
     "groups": [
       {
-        "code": "HIS",
-        "title": "HIS",
+        "code": "SaaS",
+        "title": "SaaS",
         "iconCss": "",
         "orderIndex": 1
       },
       {
-        "code": "Telemedicine",
-        "title": "Telemedicine",
+        "code": "Healthcare IT",
+        "title": "Healthcare IT",
         "iconCss": "",
         "orderIndex": 2
+      },
+      {
+        "code": "DevTools",
+        "title": "DevTools",
+        "iconCss": "",
+        "orderIndex": 3
       },
       {
         "code": "LMS",
         "title": "LMS",
         "iconCss": "",
-        "orderIndex": 3
-      },
-      {
-        "code": "Framework",
-        "title": "Framework",
-        "iconCss": "",
         "orderIndex": 4
-      },
-      {
-        "code": "RD",
-        "title": "Research",
-        "iconCss": "",
-        "orderIndex": 5
-      },
-      {
-        "code": "PM",
-        "title": "Project Management",
-        "iconCss": "",
-        "orderIndex": 6
       },
       {
         "code": "Game",
         "title": "Game",
         "iconCss": "",
-        "orderIndex": 7
+        "orderIndex": 5
       },
       {
         "code": "Misc",
         "title": "Misc",
         "iconCss": "",
-        "orderIndex": 9
+        "orderIndex": 6
+      },
+      {
+        "code": "RD",
+        "title": "Research",
+        "iconCss": "",
+        "orderIndex": 7
       }
     ]
   },
@@ -458,7 +452,7 @@
       "title": "Avicenna Hospital Information System",
       "photoUrl": "/assets/projects/_logos/HIS2x.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Enterprise Level Hospital Information System having multi-organization support, multiple languages. <br/>It is still used by national level in 2 countries: Kosovo and Palestine.",
       "domainCodes": [
@@ -693,7 +687,7 @@
       "title": "Avicenna Ambulance Information System",
       "photoUrl": "/assets/projects/_logos/AIS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Specialized Ambulance Information System having mobile app, web portal and integration APIs. It has been used in Hajj period in KSA.",
       "domainCodes": [
@@ -854,7 +848,7 @@
       "title": "Avicenna Clinic Management System",
       "photoUrl": "/assets/projects/_logos/CMS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Online SaS Clinical Management System",
       "domainCodes": [
@@ -936,7 +930,7 @@
       "title": "Avicenna Emergency Department Information System",
       "photoUrl": "/assets/projects/_logos/EDIS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "It is Canadian Triage Based specialized Emergency Department Information Management System.",
       "domainCodes": [
@@ -1011,7 +1005,7 @@
       "title": "Avicenna FDS",
       "photoUrl": "/assets/projects/_logos/FDS.png",
       "companyCode": "ERC",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Avicenna FDS is one of the major core modules of Avicenna HIS. Avicena FDS provides a free style form design surface for end users to create and edit new forms integrated to most of the HIS modules such as medical forms, medical reports, order forms, quality data collection forms etc. Forms can be authorized to target user groups and target departments. Avicena FDS provides most of the functionalities of modern IDE platforms in the market. Both backend and frontend layers of the module were developed using Java.",
       "domainCodes": [
@@ -1511,7 +1505,7 @@
       "title": "Avicenna Product Development Framework SL",
       "photoUrl": "/assets/projects/_logos/PDFWSL.png",
       "companyCode": "ERC",
-      "group": "Framework",
+      "group": "DevTools",
       "value": 100,
       "summary": "Ürün Geliştirme Departmanı projelerinin geliştirme süreçlerinin hızlandırılması, ortak ve standart bileşen ve yazılım kütüphanelerini kullanmasına yönelik olarak geliştirilen .NET kütüphanesidir. - Bir çok ortak kütüphaneyi içerir (çeşitli extension'lar, interface'ler, asenkron işlemler için yardımcı kütüphaneler, MVVM yardımcı kütüphaneleri, güvenlik kütüphaneleri vb.), Silverlight, WPF ve WP7 için temel arayüz bileşenleri içerir",
       "skillCodes": [
@@ -1534,7 +1528,7 @@
       "title": "Avicenna Product Development Framework",
       "photoUrl": "/assets/projects/_logos/PDFWCore.png",
       "companyCode": "ERC",
-      "group": "Framework",
+      "group": "DevTools",
       "value": 100,
       "summary": "Enterprise Level Web-based Rapid Application Development Framework based on .NET Core",
       "skillCodes": [
@@ -1557,7 +1551,7 @@
       "title": "Avicenna Product Development Framework",
       "photoUrl": "/assets/projects/_logos/PDFW.png",
       "companyCode": "ERC",
-      "group": "Framework",
+      "group": "DevTools",
       "value": 100,
       "summary": "Enterprise Level Web-based Rapid Application Development Framework",
       "skillCodes": [
@@ -1594,7 +1588,7 @@
       "title": "Avicenna Telemedicine Platform",
       "photoUrl": "/assets/projects/_logos/ATTP.png",
       "companyCode": "ERC",
-      "group": "Telemedicine",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Project is a international project with multiple partners from various countries (Turkey, USA, Switzerland, Israel,Macedonia). This ERP Project consists of multiple sub-systems: Avicenna ATTP, Telemedicine System (Jasmine), Microsoft Dynamic NAV with CRM module and 3rd Party Call-Center solutions. ATTP is the one of the core system of the whole architecture that we have developed.",
       "fulltext": "ATTP was the major system that has the integrations with other sub-systems and some extra external services like Cargo, SMS, VPOS etc.",
@@ -1671,7 +1665,7 @@
       "title": "Avicenna AHBS",
       "photoUrl": "/assets/projects/_logos/AHBS.png",
       "companyCode": "ERC",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "An Online Family Practitioner Information System. Project Partner : TTNET.",
       "domainCodes": [
@@ -1766,7 +1760,7 @@
       "title": "Avicenna Remote Patient Management System",
       "photoUrl": "/assets/projects/_logos/RPMS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Remote Patient Management System having embedded webcast and video streaming module",
       "domainCodes": [
@@ -1834,7 +1828,7 @@
       "title": "Fonet Inventory Modules",
       "photoUrl": "/assets/projects/_logos/FonetInventory.png",
       "companyCode": "FONET",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Inventory Module of Fonet HIS",
       "domainCodes": [
@@ -1888,7 +1882,7 @@
       "title": "Fonet Advanced Log Module",
       "photoUrl": "/assets/projects/_logos/FonetLog.png",
       "companyCode": "FONET",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Flexible Log Module of Fonet HIS",
       "customerCodes": [],
@@ -1924,7 +1918,7 @@
       "title": "Fonet Studio",
       "photoUrl": "/assets/projects/_logos/FonetStudio.png",
       "companyCode": "FONET",
-      "group": "Framework",
+      "group": "DevTools",
       "value": 100,
       "summary": "Flexible Form Design and Runtime Module to be used as IDE for end-users",
       "domainCodes": [
@@ -1967,7 +1961,7 @@
       "title": "Fonet Framework",
       "photoUrl": "/assets/projects/_logos/FonetFW.png",
       "companyCode": "FONET",
-      "group": "Framework",
+      "group": "DevTools",
       "value": 100,
       "summary": "Enterprise Level Rapid Application Development Framework",
       "domainCodes": [
@@ -2014,7 +2008,7 @@
       "title": "Fonet Hospital Information System",
       "photoUrl": "/assets/projects/_logos/FonetHBYS.png",
       "companyCode": "FONET",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "HIS System with various major modules containg both medical and management",
       "domainCodes": [
@@ -2086,7 +2080,7 @@
       "title": "Integrated Hospital Business System",
       "photoUrl": "/assets/projects/_logos/IHBS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Comprehensive hospital business management system integrating clinical, financial, and administrative operations.",
       "customerCodes": [],
@@ -2142,7 +2136,7 @@
       "title": "Avicenna Telemedicine Health Platform",
       "photoUrl": "/assets/projects/_logos/ATHP.png",
       "companyCode": "DATASEL",
-      "group": "Telemedicine",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Advanced telemedicine platform enabling remote healthcare delivery and patient monitoring capabilities.",
       "customerCodes": [],
@@ -2193,7 +2187,7 @@
       "title": "Avicenna Transcription System",
       "photoUrl": "/assets/projects/_logos/ATS.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Advanced medical transcription and documentation system designed for healthcare organizations and clinical documentation needs.",
       "customerCodes": [],
@@ -2244,7 +2238,7 @@
       "title": "Avicenna MBYS - Clinic Management System",
       "photoUrl": "/assets/projects/_logos/mbys.logo.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Avicenna MBYS (Muayenehane Bilgi Yönetim Sistemi) is a 100% web-based clinic application designed to meet all the needs of doctors with private clinics while ensuring secure data transmission to the Turkish Ministry of Health's Sağlık.Net application as required by government regulations.",
       "domainCodes": [
@@ -2345,7 +2339,7 @@
       "title": "TİG Veri Aktarım Programı (DRG Data Transfer Program)",
       "photoUrl": "/assets/projects/_logos/TigVAP.png",
       "companyCode": "DATASEL",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "TIGVAP is a specialized data transfer software developed to facilitate the export of DRG (Diagnosis Related Groups/Teşhisle İlişkili Gruplar) data from Hospital Information Management Systems (HIMS) to the Turkish Ministry of Health's DRG data collection software. The program enables hospitals to easily transfer required DRG data without additional HIMS modifications, supporting Turkey's healthcare reform initiatives for resource management and cost control.",
       "domainCodes": [
@@ -3700,7 +3694,7 @@
       "title": "Avicenna Project Master",
       "photoUrl": "/assets/projects/_logos/APM.png",
       "companyCode": "ERC",
-      "group": "PM",
+      "group": "DevTools",
       "value": 100,
       "summary": "Specialized Web-based ERP for Softwarehouse Workflows",
       "customerCodes": [],
@@ -3915,7 +3909,7 @@
       "title": "Avicenna Mobile",
       "photoUrl": "/assets/projects/_logos/HIS2x.png",
       "companyCode": "ERC",
-      "group": "HIS",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Avicenna Mobile is a mobile client for Avicenna HIS. By using Avicenna Mobile, patients can schedule new appointments, check existing appointments, list, view and download lab results, update detail patient details and perform much more actions.",
       "domainCodes": [
@@ -3973,7 +3967,7 @@
       "title": "Avicenna Telemedicine Platform Mobile",
       "photoUrl": "/assets/projects/_logos/ATTPMobile.png",
       "companyCode": "ERC",
-      "group": "Telemedicine",
+      "group": "Healthcare IT",
       "value": 100,
       "summary": "Mobile Client Application for ATTP Platform. Developed using Ionic and Angular",
       "domainCodes": [
