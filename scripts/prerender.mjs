@@ -162,6 +162,13 @@ export async function prerender() {
       // Lazy chunks requested during the capture leave modulepreload links behind; like the
       // entry scripts they only add interactivity, so they fetch at low priority.
       html = html.replace(/<link rel="modulepreload"(?![^>]*fetchpriority)/g, '<link rel="modulepreload" fetchpriority="low"');
+      // Vite's preload helper writes those links with absolute URLs, so they carry the
+      // capture server's origin (http://localhost:4173/...). Left in, every visitor's
+      // browser would request their own machine and Chrome would ask for the
+      // "Access other apps and services on this device" (Local Network Access) permission.
+      html = html.replace(/https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//g, "/");
+      const leak = html.match(/.{0,60}(?:localhost|127\.0\.0\.1)(?::\d+).{0,60}/);
+      if (leak) throw new Error(`Prerender of ${route.path} still references the local capture server: ${leak[0]}`);
       if (stateTag) html = html.replace("</body>", `${stateTag}\n</body>`);
       const outFile = route.path === "/" ? join(DIST, "index.html") : join(DIST, route.path.replace(/^\/|\/$/g, ""), "index.html");
       mkdirSync(dirname(outFile), { recursive: true });
