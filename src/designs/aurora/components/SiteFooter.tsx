@@ -38,17 +38,17 @@ const SiteFooter = () => {
           </div>
 
           <nav aria-label="Site links" className="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-2">
-            <ul className="space-y-2">
+            <ul className="space-y-0 md:space-y-2">
               {siteLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-primary transition-colors">{link.label}</a>
+                  <a href={link.href} className="inline-block py-2 text-base md:text-sm md:py-0 hover:text-primary transition-colors">{link.label}</a>
                 </li>
               ))}
             </ul>
-            <ul className="space-y-2">
+            <ul className="space-y-0 md:space-y-2">
               {profileLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} rel="me noopener noreferrer" target="_blank" className="hover:text-primary transition-colors">
+                  <a href={link.href} rel="me noopener noreferrer" target="_blank" className="inline-block py-2 text-base md:text-sm md:py-0 hover:text-primary transition-colors">
                     {link.label}
                   </a>
                 </li>

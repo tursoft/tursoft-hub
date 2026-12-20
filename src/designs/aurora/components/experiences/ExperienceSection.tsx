@@ -220,8 +220,8 @@ const ExperienceSection = () => {
 
   if (isLoading || !experiencesData) {
     return (
-      <section id="experience" className="py-20 gradient-bg">
-        <div className="container mx-auto px-6">
+      <section id="experience" className="section-pad gradient-bg">
+        <div className="container mx-auto px-0 md:px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center">
               <div className="animate-pulse">Loading experiences...</div>
@@ -233,8 +233,8 @@ const ExperienceSection = () => {
   }
 
   return (
-    <section id="experience" className="py-20 gradient-bg">
-      <div className="container mx-auto px-6">
+    <section id="experience" className="section-pad gradient-bg">
+      <div className="container mx-auto px-0 md:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16 animate-fade-in">

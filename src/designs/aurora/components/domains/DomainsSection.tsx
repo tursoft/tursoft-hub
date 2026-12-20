@@ -39,7 +39,7 @@ const DomainsSection = () => {
 
   if (isLoading || !domainsData) {
     return (
-      <section id="domains" className="py-20 bg-background/50">
+      <section id="domains" className="section-pad bg-background/50">
         <div className="container mx-auto px-4">
           <div className="text-center">
             <div className="animate-pulse">Loading domains...</div>
@@ -67,8 +67,8 @@ const DomainsSection = () => {
   };
 
   return (
-    <section id="domains" className="py-20 bg-background/50">
-      <div className="container mx-auto px-6">
+    <section id="domains" className="section-pad bg-background/50">
+      <div className="container mx-auto px-0 md:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16 animate-fade-in">

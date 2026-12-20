@@ -973,3 +973,34 @@
   z-index: 0;
   overflow: hidden;
 }
+
+
+/* ============================================================
+   Mobile-first helpers (issue #29). Desktop (md+) values unchanged.
+   ============================================================ */
+@layer components {
+  .section-pad { @apply py-12 md:py-20; }
+  .tap-target { @apply min-h-11 min-w-11; }
+  .text-meta { @apply text-sm md:text-xs; }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+  .chip-scroller {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.5rem;
+    scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .chip-scroller::-webkit-scrollbar { display: none; }
+  .chip-scroller > * { flex: none; scroll-snap-align: start; }
+  .prose-mobile img, .prose-mobile table, .prose-mobile pre { max-width: 100%; }
+  .prose-mobile { overflow-wrap: anywhere; }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+@media (max-width: 767px) {
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: hsl(var(--card) / 0.92); }
+  .aurora { animation: none !important; opacity: 0.6; }
+  .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  input, textarea, select { font-size: 16px; }
+}
+
+.carousel-dot { position: relative; }
+.carousel-dot::after { content: ''; position: absolute; inset: -0.75rem -0.2rem; }

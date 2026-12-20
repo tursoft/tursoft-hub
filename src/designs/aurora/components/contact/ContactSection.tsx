@@ -55,23 +55,23 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
+    <section id="contact" className="section-pad bg-background">
+      <div className="container mx-auto px-0 md:px-6">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
+          <div className="text-center mb-10 md:mb-16 animate-fade-in">
             <Badge variant="outline" className="mb-4 border-primary/40 text-primary uppercase tracking-widest">Get In Touch</Badge>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-tight">
               Contact Muhammet Turşak:
               <span className="bg-gradient-to-r from-[hsl(var(--navy-deep))] via-[hsl(var(--primary))] to-[hsl(var(--primary-light))] bg-clip-text text-transparent block lg:inline lg:ml-4">Let's Work Together</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               I'm always interested in discussing new opportunities, innovative projects, 
               and collaborations in enterprise software development.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-10 md:gap-12">
             {/* Contact Information */}
             <div className="animate-slide-in">
               <h3 className="text-2xl font-bold mb-8 text-foreground">Contact Information</h3>
@@ -85,11 +85,11 @@ const ContactSection = () => {
                       <contact.icon className="h-5 w-5" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm text-muted-foreground">{contact.label}</p>
+                      <p className="text-base md:text-sm text-muted-foreground">{contact.label}</p>
                       {contact.href ? (
                         <a 
                           href={contact.href}
-                          className="text-foreground font-medium hover:text-primary transition-colors link-hover"
+                          className="text-foreground text-lg md:text-base font-medium break-words hover:text-primary transition-colors link-hover"
                           target={contact.href.startsWith('http') ? '_blank' : undefined}
                           rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                         >
@@ -113,10 +113,10 @@ const ContactSection = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border hover:border-primary transition-all duration-300 hover:scale-105"
+                      className="flex items-center gap-3 p-3 min-h-12 rounded-lg bg-card border border-border hover:border-primary transition-all duration-300 hover:scale-105"
                     >
                       <social.icon className={`h-5 w-5 ${social.color}`} />
-                      <span className="text-sm font-medium text-foreground">{social.name}</span>
+                      <span className="text-base md:text-sm font-medium text-foreground">{social.name}</span>
                     </a>
                   ))}
                 </div>

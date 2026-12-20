@@ -55,8 +55,8 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-background relative">
-      <div className="container mx-auto px-6">
+    <section id="about" className="section-pad bg-background relative">
+      <div className="container mx-auto px-0 md:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <Reveal className="text-center mb-16">

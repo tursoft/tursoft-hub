@@ -82,7 +82,7 @@ const PortfolioSection = () => {
   };
 
   return (
-    <section id="portfolio" className="py-20 bg-background/50">
+    <section id="portfolio" className="section-pad bg-background/50">
       <div className="container mx-auto px-4">
         {/* listviewer with built-in filters */}
         <ListViewer<ProjectWithIcon>

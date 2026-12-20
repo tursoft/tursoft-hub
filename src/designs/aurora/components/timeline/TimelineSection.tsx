@@ -427,7 +427,7 @@ const TimelineSection = () => {
 
   if (isLoading) {
     return (
-      <section id="timeline" className="py-20 bg-background">
+      <section id="timeline" className="section-pad bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center">Loading timeline...</div>
         </div>
@@ -436,7 +436,7 @@ const TimelineSection = () => {
   }
 
   return (
-    <section id="timeline" className="py-20 bg-background">
+    <section id="timeline" className="section-pad bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12 animate-fade-in">
@@ -452,7 +452,7 @@ const TimelineSection = () => {
 
         {/* Category Filter and View Mode Toggle */}
         <div className="max-w-5xl mx-auto mb-12">
-          <div className="flex flex-wrap gap-4 justify-between items-center ml-16">
+          <div className="flex flex-wrap gap-4 justify-between items-center ml-10 md:ml-16">
             {/* Category Filter - Left Aligned */}
             <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
@@ -533,7 +533,7 @@ const TimelineSection = () => {
           <div className="max-w-5xl mx-auto">
             <div className="relative">
               {/* Timeline line */}
-              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/50 to-transparent" />
+              <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/50 to-transparent" />
 
               {/* Timeline items */}
               <div className="space-y-8">
@@ -548,10 +548,10 @@ const TimelineSection = () => {
                       style={{ animationDelay: `${index * 0.05}s` }}
                     >
                       {/* Timeline dot */}
-                      <div className="absolute left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-background border-2 border-primary z-10" />
+                      <div className="absolute left-4 md:left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-background border-2 border-primary z-10" />
 
                       {/* Content card */}
-                      <div className="ml-16">
+                      <div className="ml-10 md:ml-16">
                         <Card 
                           className="group hover:border-primary/50 transition-all duration-300 hover:shadow-lg cursor-pointer"
                           onClick={() => handleItemClick(item)}
@@ -737,7 +737,7 @@ const TimelineSection = () => {
                               borderColor: '#1e3a8a', // blue-900 for dark blue border
                             }}
                           >
-                            <span className="text-[10px] font-medium text-white truncate whitespace-nowrap">
+                            <span className="text-xs font-medium text-white truncate whitespace-nowrap">
                               {item.title}
                             </span>
                           </div>

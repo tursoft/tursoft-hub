@@ -30,7 +30,7 @@ const partnershipLabel = (customer: Customer) => {
 
 const CategoryBadge = ({ category }: { category?: string | null }) =>
   category ? (
-    <Badge variant="outline" className="border-primary/30 text-[10px] uppercase tracking-wider text-primary">
+    <Badge variant="outline" className="border-primary/30 text-xs uppercase tracking-wider text-primary">
       {category}
     </Badge>
   ) : null;
@@ -45,7 +45,7 @@ const Meta = ({ icon: Icon, children }: { icon: IconType; children: ReactNode })
 const Fact = ({ icon: Icon, label, value }: { icon: IconType; label: string; value?: string | null }) =>
   value ? (
     <div className="min-w-0">
-      <dt className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground/80">
+      <dt className="flex items-center gap-1 text-xs uppercase tracking-wider text-muted-foreground/80">
         <Icon className="h-3 w-3" aria-hidden="true" />
         {label}
       </dt>
@@ -62,7 +62,7 @@ const CustomerTile = ({ customer }: { customer: CustomerWithLogo }) => (
         {customer.companyTitle}
       </div>
       {customer.category && (
-        <div className="mt-1 truncate text-[10px] uppercase tracking-wider text-muted-foreground">{customer.category}</div>
+        <div className="mt-1 truncate text-xs uppercase tracking-wider text-muted-foreground">{customer.category}</div>
       )}
     </div>
   </div>
@@ -128,12 +128,12 @@ const CustomerRow = ({ customer }: { customer: CustomerWithLogo }) => {
             {skills.slice(0, 6).map((skill) => (
               <span
                 key={skill}
-                className="rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary-readable"
+                className="rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-readable"
               >
                 {skill}
               </span>
             ))}
-            {skills.length > 6 && <span className="px-1 text-[11px] text-muted-foreground">+{skills.length - 6}</span>}
+            {skills.length > 6 && <span className="px-1 text-xs text-muted-foreground">+{skills.length - 6}</span>}
           </div>
         )}
       </div>
@@ -197,7 +197,7 @@ const CustomersSection = () => {
   };
 
   return (
-    <section id="customers" className="py-20 bg-background/50">
+    <section id="customers" className="section-pad bg-background/50">
       <div className="container mx-auto px-4">
         {/* listviewer with built-in filters */}
         <ListViewer<CustomerWithLogo>

@@ -83,8 +83,8 @@ const EducationSection = () => {
 
   if (isLoading || !educationData) {
     return (
-      <section id="education" className="py-20 bg-background">
-        <div className="container mx-auto px-6">
+      <section id="education" className="section-pad bg-background">
+        <div className="container mx-auto px-0 md:px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center">
               <div className="animate-pulse">Loading education...</div>
@@ -96,8 +96,8 @@ const EducationSection = () => {
   }
 
   return (
-    <section id="education" className="py-20 bg-background education-bg">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="education" className="section-pad bg-background education-bg">
+      <div className="container mx-auto px-0 md:px-6 relative z-10">
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Section Header */}
           <div className="text-center mb-16 animate-fade-in">

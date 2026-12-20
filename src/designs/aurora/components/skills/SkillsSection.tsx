@@ -76,7 +76,7 @@ const SkillsSection = () => {
   const groups = [...new Set(skills.map(s => String(s.group)).filter(Boolean))];
 
   return (
-    <section id="skills" className="py-20 bg-background/50">
+    <section id="skills" className="section-pad bg-background/50">
       <div className="container mx-auto px-4">
         {/* listviewer with built-in filters */}
         <ListViewer<SkillWithIcon>

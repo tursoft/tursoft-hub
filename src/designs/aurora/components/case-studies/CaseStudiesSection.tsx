@@ -6,8 +6,8 @@ import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath } from "@/lib/case-studi
 
 /** Homepage teaser linking to the case study pages. */
 const CaseStudiesSection = () => (
-  <section id="case-studies" className="py-20 bg-background">
-    <div className="container mx-auto px-6">
+  <section id="case-studies" className="section-pad bg-background">
+    <div className="container mx-auto px-0 md:px-6">
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center mb-14">
           <Badge variant="outline" className="mb-4 border-primary/40 text-primary uppercase tracking-widest">Case Studies</Badge>

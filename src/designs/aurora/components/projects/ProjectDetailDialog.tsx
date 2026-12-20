@@ -349,7 +349,7 @@ const ProjectDetailDialog: React.FC<ProjectDetailDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className={`transition-all duration-300 ${isMaximized ? 'max-w-[95vw] h-[95vh]' : 'max-w-4xl max-h-[90vh]'} overflow-hidden flex flex-col z-[100] h-[80%]`}>
+      <DialogContent className={`transition-all duration-300 ${isMaximized ? 'sm:max-w-[95vw] sm:h-[95vh]' : 'sm:max-w-4xl sm:max-h-[90vh]'} overflow-hidden flex flex-col z-[100] sm:h-[80%]`}>
         <DialogHeader className="pb-6 pl-6">
           <Button
             variant="ghost"
@@ -885,7 +885,7 @@ const ProjectDetailDialog: React.FC<ProjectDetailDialogProps> = ({
       {/* Fullscreen Screenshot Modal */}
       {isScreenshotFullscreen && selectedScreenshot && (
         <Dialog open={isScreenshotFullscreen} onOpenChange={setIsScreenshotFullscreen}>
-          <DialogContent className="max-w-[95vw] max-h-[95vh] w-full h-full p-0 bg-black/95">
+          <DialogContent className="sm:max-w-[95vw] sm:max-h-[95vh] w-full h-full p-0 bg-black/95">
             <div className="relative w-full h-full flex flex-col items-center justify-center">
               {/* Project Info at Top */}
               {project && (

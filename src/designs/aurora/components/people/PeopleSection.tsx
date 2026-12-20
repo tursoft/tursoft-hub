@@ -39,7 +39,7 @@ const PeopleSection = () => {
   }, []);
 
   return (
-    <section id="people" className="py-20 bg-background/50">
+    <section id="people" className="section-pad bg-background/50">
       <div className="container mx-auto px-4">
         {/* listviewer with built-in search */}
         <ListViewer<PersonWithIcon>

@@ -1,6 +1,6 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { Button } from "@design/components/ui/button";
-import { Menu, X, Download, ChevronDown, FileText, FileDown } from "lucide-react";
+import { Menu, X, Download, ChevronDown, FileText, FileDown, Home, User, Briefcase, Layers, Wrench, FolderKanban, Building2, Quote, GraduationCap, MapPin, History, Mail, type LucideIcon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,6 +24,12 @@ const navItems = [
   { id: "timeline", label: "Timeline" },
   { id: "contact", label: "Contact" }
 ];
+
+const navIcons: Record<string, LucideIcon> = {
+  hero: Home, about: User, experience: Briefcase, domains: Layers, skills: Wrench,
+  portfolio: FolderKanban, customers: Building2, references: Quote, education: GraduationCap,
+  map: MapPin, timeline: History, contact: Mail,
+};
 
 const Navigation = () => {
   const [activeSection, setActiveSection] = useState("hero");
@@ -73,6 +79,21 @@ const Navigation = () => {
     };
   }, []);
 
+  // Lock page scroll behind the full-screen menu; Escape closes it. Always restored on cleanup.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isMobileMenuOpen]);
+
   const scrollToSection = (sectionId: string) => {
     jumpToSection(sectionId);
     setIsMobileMenuOpen(false);
@@ -101,7 +122,7 @@ const Navigation = () => {
         />
       </div>
 
-      <div className="container mx-auto px-6 py-3">
+      <div className="container mx-auto px-4 md:px-6 py-1.5 md:py-3 safe-top md:pt-3">
         <div className="flex justify-between items-center">
           {/* Logo placeholder keeps layout balanced */}
           <div className="flex items-center" />
@@ -156,69 +177,76 @@ const Navigation = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="lg:hidden p-2"
+            className="lg:hidden p-2 h-11 w-11 relative z-[95]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`lg:hidden glass border-b border-border/60 transition-all duration-400 ${
-        isMobileMenuOpen
-          ? 'max-h-[80vh] opacity-100 overflow-y-auto'
-          : 'max-h-0 opacity-0 overflow-hidden border-b-0'
-      }`}>
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex flex-col space-y-1">
-            {navItems.map((item, index) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                aria-current={activeSection === item.id ? "location" : undefined}
-                onClick={(e) => handleNavClick(e, item.id)}
-                style={{ transitionDelay: isMobileMenuOpen ? `${index * 30}ms` : '0ms' }}
-                className={`
-                  text-left px-4 py-3 text-sm font-medium uppercase tracking-wide rounded-lg
-                  transition-all duration-300
-                  ${isMobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'}
-                  ${activeSection === item.id
-                    ? "text-primary bg-primary/10 border-l-2 border-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
-                  }
-                `}
-              >
-                {item.label}
-              </a>
-            ))}
-
-            {/* Mobile Download CV Buttons */}
-            <div className="mt-4 flex flex-col space-y-2">
-              <Button
-                className="justify-start btn-shine bg-gradient-to-r from-[hsl(var(--primary-variant))] via-[hsl(var(--primary))] to-[hsl(var(--accent))] text-primary-foreground border-0"
-                onClick={() => {
-                  downloadCompactCv();
-                  setIsMobileMenuOpen(false);
-                }}
-              >
-                <FileDown className="mr-2 h-4 w-4" />
-                CV - Compact
-              </Button>
-              <Button
-                variant="outline"
-                className="justify-start border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground"
-                onClick={() => {
-                  downloadDetailedCv();
-                  setIsMobileMenuOpen(false);
-                }}
-              >
-                <FileText className="mr-2 h-4 w-4" />
-                CV - Detailed
-              </Button>
-            </div>
+      {/* Mobile Menu: full-screen sheet */}
+      <div
+        id="mobile-menu"
+        aria-hidden={!isMobileMenuOpen}
+        className={`lg:hidden fixed inset-0 z-[90] h-[100dvh] overflow-y-auto bg-background/98 flex flex-col transition-opacity duration-300 ${
+          isMobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none invisible"
+        }`}
+      >
+        <div className="flex-1 container mx-auto px-4 pt-20 pb-4">
+          <div className="flex flex-col">
+            {navItems.map((item) => {
+              const Icon = navIcons[item.id];
+              const active = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={active ? "location" : undefined}
+                  tabIndex={isMobileMenuOpen ? 0 : -1}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`flex items-center gap-4 min-h-14 px-4 text-xl font-medium rounded-xl transition-colors ${
+                    active
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground/85 active:bg-foreground/10"
+                  }`}
+                >
+                  {Icon && <Icon className="h-5 w-5 shrink-0 opacity-80" aria-hidden="true" />}
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
+        </div>
+
+        {/* Pinned CV actions */}
+        <div className="sticky bottom-0 border-t border-border/60 bg-background px-4 pt-3 safe-bottom grid grid-cols-2 gap-3">
+          <Button
+            className="h-12 text-base btn-shine bg-gradient-to-r from-[hsl(var(--primary-variant))] via-[hsl(var(--primary))] to-[hsl(var(--accent))] text-primary-foreground border-0"
+            tabIndex={isMobileMenuOpen ? 0 : -1}
+            onClick={() => {
+              downloadCompactCv();
+              setIsMobileMenuOpen(false);
+            }}
+          >
+            <FileDown className="mr-2 h-4 w-4" />
+            CV - Compact
+          </Button>
+          <Button
+            variant="outline"
+            className="h-12 text-base border-primary/50 text-primary"
+            tabIndex={isMobileMenuOpen ? 0 : -1}
+            onClick={() => {
+              downloadDetailedCv();
+              setIsMobileMenuOpen(false);
+            }}
+          >
+            <FileText className="mr-2 h-4 w-4" />
+            CV - Detailed
+          </Button>
         </div>
       </div>
     </nav>

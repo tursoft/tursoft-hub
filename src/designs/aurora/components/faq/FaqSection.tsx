@@ -9,19 +9,19 @@ const FaqSection = () => {
   const items = faqData.items;
 
   return (
-    <section id="faq" className="py-20 bg-background/50">
+    <section id="faq" className="section-pad bg-background/50">
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd(items))}</script>
       </Helmet>
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-0 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-16">
+          <Reveal className="text-center mb-10 md:mb-16">
             <Badge variant="outline" className="mb-4 border-primary/40 text-primary uppercase tracking-widest">FAQ</Badge>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-tight">
               Frequently Asked
               <span className="bg-gradient-to-r from-[hsl(var(--navy-deep))] via-[hsl(var(--primary))] to-[hsl(var(--primary-light))] bg-clip-text text-transparent block lg:inline lg:ml-4">Questions</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
               Short answers to the questions people ask about Muhammet Turşak, Tursoft and AI-enabled software architecture.
             </p>
           </Reveal>

@@ -264,8 +264,8 @@ const SkillDetailDialog: React.FC<SkillDetailDialogProps> = ({
       <DialogContent 
         className={`transition-all duration-300 ${
           isMaximized 
-            ? 'max-w-[95vw] h-[95vh]' 
-            : 'max-w-4xl max-h-[90vh]'
+            ? 'sm:max-w-[95vw] sm:h-[95vh]' 
+            : 'sm:max-w-4xl sm:max-h-[90vh]'
         } overflow-hidden flex flex-col z-[100] h-[80%]`}
       >
         {/* Top Panel - Logo and Header */}

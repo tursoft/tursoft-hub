@@ -183,7 +183,7 @@ const ListViewer = <T = any>({
   gridCols = { sm: 1, md: 2, lg: 3, xl: 4 },
   imageRounded = false,
   smallCardImageClassName = 'w-full h-full',
-  smallCardGridClassName = 'grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-8 gap-4',
+  smallCardGridClassName = 'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-8 gap-3 md:gap-4',
   cloudWeight,
   cloudHeight = 560,
   cloudHoverContent,
@@ -505,7 +505,7 @@ const ListViewer = <T = any>({
 
   // Grid column classes
   const getGridClasses = () => {
-    const classes = ['grid', 'gap-6'];
+    const classes = ['grid', 'gap-4', 'md:gap-6'];
     if (gridCols.sm) classes.push(`grid-cols-${gridCols.sm}`);
     if (gridCols.md) classes.push(`md:grid-cols-${gridCols.md}`);
     if (gridCols.lg) classes.push(`lg:grid-cols-${gridCols.lg}`);
@@ -873,8 +873,8 @@ const ListViewer = <T = any>({
 
   if (isLoading) {
     return (
-      <section className="py-20 bg-background/50">
-        <div className="container mx-auto px-4">
+      <section className="section-pad bg-background/50">
+        <div className="container mx-auto">
           <div className="text-center">
             <p className="text-muted-foreground">{loadingMessage}</p>
           </div>
@@ -886,14 +886,14 @@ const ListViewer = <T = any>({
   const sideLayout = categoryFilterLayout === 'side';
   const hasCategories = enableCategoryFilter && !!categoryField && categories.length > 0;
   const categoryFilter = hasCategories ? (
-    <div className={sideLayout ? 'flex flex-col gap-2' : 'flex flex-wrap gap-2'}>
+    <div className={sideLayout ? 'flex flex-col gap-2' : 'chip-scroller md:flex-wrap md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0'}>
       {categories.map((category) => (
         <Button
           key={category}
           variant={selectedCategory === category ? 'default' : 'outline'}
           size="sm"
           onClick={() => setSelectedCategory(category)}
-          className={sideLayout ? 'gap-2 w-full justify-between' : 'gap-2 flex-1'}
+          className={sideLayout ? 'gap-2 w-full justify-between min-h-11 md:min-h-0' : 'gap-2 md:flex-1 min-h-11 md:min-h-0 text-base md:text-sm'}
         >
           <span className={sideLayout ? 'truncate' : undefined}>{categoryLabels?.[category] || category}</span>
           <Badge variant={selectedCategory === category ? 'secondary' : 'outline'}>
@@ -906,8 +906,8 @@ const ListViewer = <T = any>({
 
   if (data.length === 0) {
     return (
-      <section className="py-20 bg-background/50">
-        <div className="container mx-auto px-4">
+      <section className="section-pad bg-background/50">
+        <div className="container mx-auto">
           <div className="text-center">
             <p className="text-muted-foreground">{emptyMessage}</p>
           </div>
@@ -917,22 +917,22 @@ const ListViewer = <T = any>({
   }
 
   return (
-    <section className={`bg-background/50 ${(title || subtitle || badge) ? 'py-20' : 'py-8'}`}>
-      <div className="container mx-auto px-4">
+    <section className={`bg-background/50 ${(title || subtitle || badge) ? 'section-pad' : 'py-6 md:py-8'}`}>
+      <div className="container mx-auto">
         {/* Section Header */}
         {(title || subtitle || badge) && (
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             {badge && (
               <Badge variant="outline" className="mb-4 border-primary/40 text-primary uppercase tracking-widest">{badge}</Badge>
             )}
             {title && (
               <h2 
-                className="text-4xl lg:text-5xl font-bold mb-6"
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-tight"
                 dangerouslySetInnerHTML={{ __html: title }}
               />
             )}
             {subtitle && (
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
                 {subtitle}
               </p>
             )}
@@ -964,7 +964,7 @@ const ListViewer = <T = any>({
                 variant="outline"
                 size="sm"
                 onClick={() => setShowFilters(!showFilters)}
-                className="gap-2"
+                className="gap-2 min-h-11 w-full text-base"
               >
                 <Filter className="w-4 h-4" />
                 {showFilters ? 'Hide Filters' : 'Show Filters'}
@@ -986,7 +986,7 @@ const ListViewer = <T = any>({
                       placeholder={searchPlaceholder}
                       value={searchText}
                       onChange={(e) => setSearchText(e.target.value)}
-                      className="pl-10"
+                      className="pl-10 h-11 md:h-10 text-base md:text-sm"
                     />
                   </div>
                   {/* View Mode Toggle inline with search */}
@@ -998,7 +998,7 @@ const ListViewer = <T = any>({
                           variant={viewMode === mode ? 'default' : 'ghost'}
                           size="sm"
                           onClick={() => setViewMode(mode)}
-                          className="h-8 px-3"
+                          className="h-11 w-11 md:h-8 md:w-auto px-3"
                           title={VIEW_MODE_LABELS[mode]}
                           aria-label={VIEW_MODE_LABELS[mode]}
                           aria-pressed={viewMode === mode}
@@ -1024,7 +1024,7 @@ const ListViewer = <T = any>({
                   variant={viewMode === mode ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setViewMode(mode)}
-                  className="h-8 px-3"
+                  className="h-11 w-11 md:h-8 md:w-auto px-3"
                   title={VIEW_MODE_LABELS[mode]}
                   aria-label={VIEW_MODE_LABELS[mode]}
                   aria-pressed={viewMode === mode}

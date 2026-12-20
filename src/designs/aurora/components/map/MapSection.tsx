@@ -402,7 +402,7 @@ export default function MapSection() {
   }
 
   return (
-    <section id="map" className="py-20 bg-gradient-to-b from-background via-secondary/50 to-background">
+    <section id="map" className="section-pad bg-gradient-to-b from-background via-secondary/50 to-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <Badge variant="outline" className="mb-4 border-primary/40 text-primary uppercase tracking-widest">Global Presence</Badge>
@@ -531,7 +531,7 @@ export default function MapSection() {
           </Button>
           
           {viewMode === 'map' ? (
-            <div ref={mapBoxRef} className={isMaximized ? 'h-screen w-full' : 'h-[600px] w-full'}>
+            <div ref={mapBoxRef} className={isMaximized ? 'h-screen w-full' : 'h-[60svh] md:h-[600px] w-full'}>
               {mapActive ? (
                 <Suspense fallback={<MapPlaceholder items={mapItems} loading />}>
                   <MapCanvas markers={markers} onMarkerClick={handleMarkerClick} />
