@@ -202,7 +202,7 @@ const PortfolioSection = () => {
           fieldMapping={{
             code: 'code',
             title: 'title',
-            subtitle: (project) => project.companyName || project.companyCode || '',
+            subtitle: (project) => project.subtitle || project.companyName || project.companyCode || '',
             description: (project) => project.summary || '',
             image: 'icon',
             badge: (project) => groupLabel(project),

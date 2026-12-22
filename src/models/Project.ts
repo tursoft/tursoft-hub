@@ -15,6 +15,7 @@ export interface ProjectEntry extends IBaseModelAdvanced {
   partnerCodes?: string[];
   team?: Array<{ personCode?: string; position?: string; contactNo?: string }>;
   skillCodes?: string[];
+  subtitle?: string; // display-only tagline shown under the title
   isactive?: boolean;
 }
 

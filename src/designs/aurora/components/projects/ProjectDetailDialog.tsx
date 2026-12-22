@@ -381,6 +381,9 @@ const ProjectDetailDialog: React.FC<ProjectDetailDialogProps> = ({
               <DialogTitle className="text-2xl font-bold text-foreground mb-2">
                 {project.title}
               </DialogTitle>
+              {project.subtitle && (
+                <p className="text-base text-muted-foreground mb-2">{project.subtitle}</p>
+              )}
               <div className="text-base text-muted-foreground">
                 {companyName && (
                   <div className="flex items-center gap-2 mb-2">
