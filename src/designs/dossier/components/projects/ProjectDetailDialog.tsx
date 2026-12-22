@@ -465,9 +465,12 @@ const ProjectDetailDialog: React.FC<ProjectDetailDialogProps> = ({
               <DialogTitle className="mt-2 text-[28px] leading-8 tracking-[-0.01em] [text-wrap:balance] sm:text-[34px] sm:leading-10">
                 {project.title}
               </DialogTitle>
+              {project.subtitle && (
+                <p className="mt-1 text-base text-muted-foreground">{project.subtitle}</p>
+              )}
               {/* Company and period are in the facts on the overview; read out with the title */}
               <DialogDescription className="sr-only">
-                {[companyName || project.companyCode, period].filter(Boolean).join(', ')}
+                {[project.subtitle, companyName || project.companyCode, period].filter(Boolean).join(', ')}
               </DialogDescription>
               {project.code === 'AMELBOOK' && (
                 <a
